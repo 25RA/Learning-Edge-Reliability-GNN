@@ -1,0 +1,11 @@
+# Install the appropriate PyTorch build for your CUDA/CPU environment first
+# (see https://pytorch.org/get-started/locally/). Tested with torch==2.14.1+cu126.
+torch>=2.0.0
+torch_geometric==2.8.1
+numpy==2.2.6
+pandas==2.3.3
+matplotlib==3.10.9
+scikit-learn==1.7.2
+nbformat==5.11.1
+jupyter==1.1.1
+ipykernel==6.30.1

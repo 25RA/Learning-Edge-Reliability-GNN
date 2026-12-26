@@ -1,0 +1,104 @@
+{
+  "Cora": {
+    "GCN": {
+      "best_hp": {
+        "lr": 0.01,
+        "weight_decay": 0.005,
+        "dropout": 0.6
+      },
+      "clean_val_acc": 0.8000000238418579
+    },
+    "GAT": {
+      "best_hp": {
+        "lr": 0.005,
+        "weight_decay": 0.005,
+        "dropout": 0.6
+      },
+      "clean_val_acc": 0.80840003490448
+    },
+    "FeatureMLP": {
+      "best_hp": {
+        "lr": 0.005,
+        "weight_decay": 0.0005,
+        "dropout": 0.5
+      },
+      "clean_val_acc": 0.5868000268936158
+    },
+    "FixedWeightEdgeGNN": {
+      "best_hp": {
+        "lr": 0.01,
+        "weight_decay": 0.005,
+        "dropout": 0.6
+      },
+      "clean_val_acc": 0.7956000447273255
+    },
+    "EdgeReliabilityGNN": {
+      "best_hp": {
+        "lr": 0.01,
+        "weight_decay": 0.005,
+        "dropout": 0.6
+      },
+      "clean_val_acc": 0.787600040435791
+    },
+    "DecoyEdgeReliabilityGNN": {
+      "best_hp": {
+        "lr": 0.01,
+        "weight_decay": 0.005,
+        "dropout": 0.6,
+        "decoy_lambda": 0.5
+      },
+      "clean_val_acc": 0.7812000393867493
+    }
+  },
+  "Texas": {
+    "GCN": {
+      "best_hp": {
+        "lr": 0.005,
+        "weight_decay": 0.0005,
+        "dropout": 0.6
+      },
+      "clean_val_acc": 0.6000000059604644
+    },
+    "GAT": {
+      "best_hp": {
+        "lr": 0.01,
+        "weight_decay": 0.005,
+        "dropout": 0.5
+      },
+      "clean_val_acc": 0.6118644118309021
+    },
+    "FeatureMLP": {
+      "best_hp": {
+        "lr": 0.01,
+        "weight_decay": 0.005,
+        "dropout": 0.6
+      },
+      "clean_val_acc": 0.8813559353351593
+    },
+    "FixedWeightEdgeGNN": {
+      "best_hp": {
+        "lr": 0.005,
+        "weight_decay": 0.005,
+        "dropout": 0.5
+      },
+      "clean_val_acc": 0.898305082321167
+    },
+    "EdgeReliabilityGNN": {
+      "best_hp": {
+        "lr": 0.005,
+        "weight_decay": 0.005,
+        "dropout": 0.5
+      },
+      "clean_val_acc": 0.903389835357666
+    },
+    "DecoyEdgeReliabilityGNN": {
+      "best_hp": {
+        "lr": 0.005,
+        "weight_decay": 0.005,
+        "dropout": 0.5,
+        "decoy_lambda": 0.1
+      },
+      "clean_val_acc": 0.8983050882816315
+    }
+  }
+}
