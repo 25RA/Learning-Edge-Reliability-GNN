@@ -1,8 +1,8 @@
-# Learning Edge Reliability under Graph Structural Noise (v2)
+# Learning Edge Reliability under Graph Structural Noise
 
 A reproducible Graph Machine Learning research prototype investigating whether learned edge reliability weights—with and without temporary decoy-edge self-supervision—can reduce the influence of randomly injected noisy edges during message passing across homophilous (**Cora**) and heterophilous (**Texas**) graphs.
 
-> **Audit & Versioning Note:** All original prototype outputs in `results/`, `edge_reliability_gnn_colab.ipynb`, and `README.md` are preserved untouched. The follow-up study outputs are stored in `results_v2/`, and this `README_v2.md` + `edge_reliability_gnn_colab_v2.ipynb` incorporate the findings of an independent technical audit.
+> The follow-up study (outputs in `results_v2/`) was designed after seeing the results of an initial three-model experiment.
 
 ---
 
@@ -80,10 +80,10 @@ All models use a 2-layer architecture with hidden dimension $d = 64$:
 ## 4. Negative Findings, Ablation Interpretation & Limitations
 
 1. **Decoy supervision improves edge AUC, not Cora accuracy:** `DecoyEdgeReliabilityGNN` raised edge ROC-AUC from `0.38 → 0.67` on Cora (20%) and `0.56 → 0.71` on Texas (20%, beating cosine similarity's `0.56`). However, it still trails `GCN` on Cora across all noise levels (`78.50%` vs `82.28%` at 0% noise; `75.44%` vs `77.72%` at 20% noise).
-2. **Why Cora's clean-graph gap exists:** Even at **0% noise** (where no injected edges exist), `DecoyEdgeReliabilityGNN` (`78.50%`) and `EdgeReliabilityGNN` (`79.80%`) already trail `GCN` (`82.28%`), indicating that the base architecture (`lin_in` + `W_self` + residual + unnormalized `r_ij`) underperforms `GCN`'s symmetric $\tilde{D}^{-1/2}\tilde{A}\tilde{D}^{-1/2}$ on clean Cora, and decoy supervision adds a small accuracy trade-off (`-1.30 pp`). At 20%/40% noise, `r_diff` remains tiny (`+0.0061` / `+0.0037`).
+2. **Cora clean-graph gap:** Even at **0% noise**, `DecoyEdgeReliabilityGNN` (`78.50%`) and `EdgeReliabilityGNN` (`79.80%`) trail `GCN` (`82.28%`), so noisy edges cannot explain this gap. Its cause was not tested.
 3. **Corrected Texas ablation interpretation:** `FeatureMLP` (`80.54%`) and `FixedWeightEdgeGNN` (`83.24%` clean, `83.78%` at 20% noise) show that learned edge weights are **not** required for the ~24 pp gain over `GCN` (`58.38%`) and `GAT` (`57.30%`) on heterophilous Texas—ignoring edges or keeping `r_ij = 1.0` already achieves `80.5%–83.8%`. However, because `FixedWeightEdgeGNN` bundles `W_self` and the `+ h` residual connection together, **`W_self` and the residual connection were not independently verified** against each other.
 4. **Noisy observed edges in decoy training:** On 20% and 40% noisy graphs, the observed graph already contains injected edges, which erroneously receive target `1` during decoy training.
-5. **CUDA atomic non-determinism:** `EdgeReliabilityGNN` uses `index_add_` / `scatter_add_` on CUDA without `torch.use_deterministic_algorithms(True)`, causing small run-to-run variance (e.g. `79.84%` in `results/` vs `79.80%` in `results_v2/` on Cora 0%).
+5. **CUDA atomic non-determinism:** `EdgeReliabilityGNN` uses `index_add_` / `scatter_add_` on CUDA without `torch.use_deterministic_algorithms(True)`, causing small run-to-run variance (e.g. `79.84%` in an earlier run vs `79.80%` in `results_v2/` on Cora 0%).
 6. **Comparison with prior work (no novelty claimed):** Similar to **SuperGAT** (Kim & Oh, ICLR 2021) for negative-edge supervision and **PTDNet** (Luo et al., WSDM 2021) for topological denoising; our prototype adapts negative-edge supervision to an edge-MLP scorer without L0/low-rank pruning.
 
 ---
@@ -129,4 +129,8 @@ The appropriate PyTorch build depends on your CUDA or CPU environment (see [pyto
    ```
 
 ### Google Colab
-Open `edge_reliability_gnn_colab_v2.ipynb` in Google Colab and run all cells. By default `RUN_FULL = False` runs only the smoke test; set `RUN_FULL = True` in Section 8 to execute the full six-model experiment into a separate `results_colab_v2/` directory without overwriting `results/` or `results_v2/`.
+Open `edge_reliability_gnn_colab_v2.ipynb` in Google Colab and run all cells. By default `RUN_FULL = False` runs only the smoke test; set `RUN_FULL = True` in Section 8 to execute the full six-model experiment into a separate `results_colab_v2/` directory without overwriting `results_v2/`.
+
+## AI Assistance
+
+The code and documentation were developed with the help of an AI coding assistant.
