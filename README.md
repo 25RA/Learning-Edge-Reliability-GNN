@@ -6,9 +6,9 @@ A reproducible Graph Machine Learning research prototype investigating whether l
 
 ---
 
-## 1. Research Question & Models
+## 1. Question & Models
 
-**Research Question:** Can learned edge weights reduce the influence of misleading graph connections during message passing?
+**Question:** Can learned edge weights reduce the influence of misleading graph connections during message passing?
 
 All models use a 2-layer architecture with hidden dimension $d = 64$:
 
@@ -131,6 +131,3 @@ The appropriate PyTorch build depends on your CUDA or CPU environment (see [pyto
 ### Google Colab
 Open `edge_reliability_gnn_colab_v2.ipynb` in Google Colab and run all cells. By default `RUN_FULL = False` runs only the smoke test; set `RUN_FULL = True` in Section 8 to execute the full six-model experiment into a separate `results_colab_v2/` directory without overwriting `results_v2/`.
 
-## AI Assistance
-
-The code and documentation were developed with the help of an AI coding assistant.
